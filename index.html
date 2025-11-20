@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROЖОРА — ресторан Домодедово</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+    <!-- ФОРМА ОФОРМЛЕНИЯ ЗАКАЗА -->
+    <div id="order-form" class="order-form">
+        <h2>Оформление заказа</h2>
+
+        <input type="text" id="order-name" placeholder="Ваше имя">
+        <input type="text" id="order-phone" placeholder="Телефон">
+        <input type="text" id="order-address" placeholder="Адрес доставки">
+
+        <button onclick="sendOrderToTelegram()">Отправить заказ</button>
+        <button onclick="closeOrderForm()" class="cancel-btn">Отмена</button>
+    </div>
+
+<header>
+    <div class="header-inner">
+        <div class="logo">
+            <h1>PRO<span class="logo-accent">Ж</span>ОРА</h1>
+            <p>Лучшие блюда твоего города!</p>
+        </div>
+
+        <nav class="nav">
+            <a href="#home">Главная</a>
+            <a href="#menu">Меню</a>
+            <a href="#about">О нас</a>
+            <a href="#sales">Акции</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+
+        <div class="header-right">
+            <div class="cart-icon" onclick="openCart()">
+                🛒 <span id="cart-count">0</span>
+            </div>
+            <button class="btn-book">Забронировать</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>Добро пожаловать в PROЖОРА</h2>
+            <p>Авторские бургеры, горячие блюда, пицца, салаты и десерты — всё в одном месте.</p>
+            <button class="btn-order" onclick="scrollToMenu()">Смотреть меню</button>
+        </div>
+    </section>
+
+    <!-- МЕНЮ -->
+    <section class="full-menu" id="menu">
+        <h2>Наше меню</h2>
+
+        <div class="menu-filter">
+            <button onclick="filterMenu('all')">Все</button>
+            <button onclick="filterMenu('holod')">Холодные закуски</button>
+            <button onclick="filterMenu('pizza')">Пицца</button>
+            <button onclick="filterMenu('salads')">Салаты</button>
+            <button onclick="filterMenu('hot')">Горячие блюда</button>
+            <button onclick="filterMenu('desserts')">Десерты</button>
+            <button onclick="filterMenu('drinks')">Напитки</button>
+            <button onclick="filterMenu('sides')">Гарниры</button>
+            <button onclick="filterMenu('sushi')">Роллы</button>
+        </div>
+
+        <div id="full-menu-container"></div>
+    </section>
+</main>
+
+<!-- МОДАЛКА КОРЗИНЫ -->
+<div id="cart-modal" class="cart-modal">
+    <div class="cart-window">
+        <h2>Корзина</h2>
+        <div id="cart-items"></div>
+        <div class="cart-total">
+            Итого: <span id="cart-sum">0 ₽</span>
+        </div>
+        <button class="checkout-btn" onclick="openOrderForm()">Оформить заказ</button>
+        <button class="close-cart" onclick="closeCart()">Закрыть</button>
+
+    </div>
+</div>
+
+<section class="why-us" id="about">
+    <h2>Почему выбирают <span>PROЖОРА</span></h2>
+
+    <div class="why-grid">
+        <div class="why-item">
+            <span>🔥</span>
+            <h3>Горячая еда</h3>
+            <p>Доставляем блюда в термосумках, чтобы всё приезжало горячим.</p>
+        </div>
+
+        <div class="why-item">
+            <span>⚡</span>
+            <h3>Быстрая доставка</h3>
+            <p>Среднее время доставки по городу — 30–40 минут.</p>
+        </div>
+
+        <div class="why-item">
+            <span>🍔</span>
+            <h3>Большие порции</h3>
+            <p>Мы не экономим — порции действительно мощные.</p>
+        </div>
+
+        <div class="why-item">
+            <span>💳</span>
+            <h3>Удобная оплата</h3>
+            <p>Наличные, карта, онлайн — выбирай как удобно.</p>
+        </div>
+
+        <div class="why-item">
+            <span>⭐</span>
+            <h3>Высокие оценки</h3>
+            <p>Средняя оценка гостей — 4.9 из 5. Мы дорожим качеством.</p>
+        </div>
+
+        <div class="why-item">
+            <span>🧼</span>
+            <h3>Чистота кухни</h3>
+            <p>Кухня открытого типа — всё всегда чисто и аккуратно.</p>
+        </div>
+
+        <div class="why-item">
+            <span>🥗</span>
+            <h3>Только свежие продукты</h3>
+            <p>Мы закупаем продукты ежедневно, ничего не храним “про запас”.</p>
+        </div>
+
+        <div class="why-item">
+            <span>👨‍🍳</span>
+            <h3>Опытные повара</h3>
+            <p>Готовят профессионалы, а не студенты на подработке.</p>
+        </div>
+    </div>
+</section>
+
+<section class="how-we-cook">
+    <h2>Как мы готовим</h2>
+
+    <div class="cook-steps">
+        <div class="cook-step">
+            <span>1</span>
+            <h3>Выбираем продукты</h3>
+            <p>Свежие овощи, качественное мясо и натуральные ингредиенты.</p>
+        </div>
+
+        <div class="cook-step">
+            <span>2</span>
+            <h3>Готовим вручную</h3>
+            <p>Каждый бургер, ролл или салат — создаётся руками повара.</p>
+        </div>
+
+        <div class="cook-step">
+            <span>3</span>
+            <h3>Подаём красиво</h3>
+            <p>Мы уделяем внимание внешнему виду каждого блюда.</p>
+        </div>
+
+        <div class="cook-step">
+            <span>4</span>
+            <h3>Доставляем быстро</h3>
+            <p>Сразу после приготовления — курьер выезжает к тебе.</p>
+        </div>
+    </div>
+</section>
+
+<section class="contacts-new" id="contacts">
+    <div class="contacts-container">
+
+        <div class="contact-card">
+            <div class="contact-icon">📍</div>
+            <h3>АДРЕС</h3>
+            <p>
+                Домодедово, д. Павловское<br>
+                ул. Вокзальная, 82<br>
+                по Каширскому шоссе<br>
+                12 км от МКАД
+            </p>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">⏰</div>
+            <h3>ВРЕМЯ РАБОТЫ</h3>
+            <p>
+                пн–чт / вс: 12:00 – 23:00<br>
+                пт–сб: 12:00 – 00:00
+            </p>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">📞</div>
+            <h3>ТЕЛЕФОН</h3>
+            <p>
+                <a href="tel:84954455504">8-495-445-55-04</a>
+            </p>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">✉️</div>
+            <h3>E-MAIL</h3>
+            <p>
+                <a href="mailto:prozhora.rest@mail.ru">prozhora.rest@mail.ru</a>
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<script src="script.js"></script>
+</body>
+</html>
