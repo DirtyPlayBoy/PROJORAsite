@@ -388,8 +388,8 @@ function scrollToMenu() {
     }
 }
 
-const TELEGRAM_TOKEN = "8232195681:AAHze0nDocPOQBztk13K6i23V2KLDBHs-1o";
-const TELEGRAM_CHAT_ID = "1874767284";
+const TELEGRAM_TOKEN = "ВАШ ТОКЕН БОТА";
+const TELEGRAM_CHAT_ID = "АЙДИ ЧАТА";
 const TELEGRAM_URL = `https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`;
 
 // Открыть форму
@@ -498,4 +498,5 @@ loadCart();
 renderFullMenu();
 init3D();
 enableDragScroll();
+
 autoScroll();
