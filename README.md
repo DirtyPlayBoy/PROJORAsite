@@ -1,127 +1,58 @@
-# 🍔 PROЖОРА — современный шаблон ресторана
+# PROZHORA — Restaurant Website Template
 
-Этот проект представляет собой полностью готовый, стильный и адаптивный шаблон сайта для ресторана, кафе, доставки еды или любого другого сервиса питания.
+[![HTML](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)](https://developer.mozilla.org/docs/Web/HTML)
+[![CSS](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)](https://developer.mozilla.org/docs/Web/CSS)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
-Сайт включает:
-- Полное меню с категориями
-- 3D-эффекты карточек блюд
-- Корзину с подсчётом заказа
-- Отправку заказа в Telegram
-- Красивый hero-блок
-- Блок преимуществ ресторана
-- Стильные карточки контактов
-- Готовую структуру для расширения
+A ready-to-use responsive website template for a restaurant, cafe or food delivery service.
+Pure HTML, CSS and JavaScript — no build step, no dependencies.
 
-> 🧩 **Шаблон можно свободно использовать другим разработчикам.**  
-> Ты можешь брать этот проект как основу, модифицировать, дополнять и запускать свои коммерческие сайты.
+## Features
 
----
+- Menu with categories generated from a single JavaScript data object
+- 3D tilt effect on dish cards
+- Shopping cart with localStorage persistence
+- Order form with delivery details
+- Telegram notifications for new orders
+- Drag-scroll and auto-scroll carousels
+- Responsive layout for phones, tablets and desktops
 
-## 📂 Структура проекта
+## Project structure
 
+```
+index.html    page markup
+style.css     styles and animations
+script.js     menu rendering, cart, 3D tilt, Telegram order sending
+img/          dish and hero images
+Fonts/        custom fonts
+```
 
+## Quick start
 
-/project
-│── index.html # Разметка сайта
-│── style.css # Стиль и вся визуальная магия
-│── script.js # Логика меню, корзины, Telegram-отправка
-│── img/ # Изображения (герой, блюда, контакты)
-│── Fonts/ # Кастомные шрифты
+1. Clone the repository or download the archive.
+2. Open `index.html` in a browser — the site works locally without a server.
+3. Replace image URLs in `script.js` (`menu` object) with your own photos.
 
+## Telegram order notifications
 
----
-
-## 🚀 Основные фичи
-
-### ⭐ Интерактивное меню
-- Категории: закуски, пицца, салаты, горячее, роллы, напитки и др.
-- Динамическая генерация всех блюд через JavaScript.
-- Горизонтальная прокрутка и автоскролл.
-- 3D-наклон карточек при наведении.
-
-### ⭐ Корзина
-- Добавление блюд по клику.
-- Удаление и пересчёт суммы.
-- Локальное сохранение заказов (`localStorage`).
-
-### ⭐ Telegram-бот
-Все заказы отправляются прямо в Telegram:
+In `script.js` set your bot credentials:
 
 ```js
-const TELEGRAM_URL = `https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`;
+const TELEGRAM_TOKEN = "YOUR_BOT_TOKEN";
+const TELEGRAM_CHAT_ID = "YOUR_CHAT_ID";
+```
 
+> Security note: this template calls the Telegram Bot API directly from the browser,
+> so the bot token is visible to visitors. For production, proxy the request through
+> a small backend (serverless function or PHP endpoint) and keep the token on the server.
 
-Пользователь вводит:
+## Customization
 
-имя
+- Menu items, prices and categories: `menu` and `CATEGORY_TITLES` in `script.js`
+- Colors and typography: CSS variables at the top of `style.css`
+- Images: local files in `img/` or absolute URLs
 
-телефон
+## License
 
-адрес
-
-И ты моментально получаешь заказ у себя в боте.
-
-⭐ Адаптивность
-
-Работает на:
-
-телефонах
-
-планшетах
-
-ноутбуках
-
-больших мониторах
-
-🛠 Как запустить
-
-Скачай проект:
-
-git clone <ссылка на репозиторий>
-
-
-Открой файл:
-
-index.html
-
-
-Готово — сайт работает локально без сборщиков.
-
-🔧 Как подключить свой Telegram Bot
-
-Создай бота через BotFather
-
-Получи токен Bot API
-
-Открой script.js и замени:
-
-const TELEGRAM_TOKEN = "ВАШ_ТОКЕН";
-const TELEGRAM_CHAT_ID = "ВАШ_CHAT_ID";
-
-
-Готово — заказы будут приходить тебе.
-
-🎨 Скриншоты
-
-(сюда можно добавить изображения сайта)
-
-📄 Лицензия
-
-✔ Шаблон можно:
-
-использовать в своих проектах
-
-адаптировать
-
-менять дизайн
-
-продавать готовые сайты на его основе
-
-❌ Нельзя:
-
-выдавать сам шаблон за своё авторское творение без изменений
-
-❤️ Автор
-
-Разработка и дизайн: Dirty PlayBoy
-GitHub: https://github.com/DirtyPlayBoy
+[MIT](LICENSE) © 2026 Evgeni Salamakha
