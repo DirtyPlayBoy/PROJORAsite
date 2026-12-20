@@ -1,0 +1,22 @@
+# Зависимости и сборка
+node_modules/
+dist/
+build/
+target/
+__pycache__/
+*.pyc
+
+# Секреты и runtime-данные
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.log
+
+# Kilo workspace (локально)
+.kilo/
+
+# ОС
+.DS_Store
+Thumbs.db
